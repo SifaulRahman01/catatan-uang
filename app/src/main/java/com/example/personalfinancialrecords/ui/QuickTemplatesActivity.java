@@ -12,6 +12,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import com.example.personalfinancialrecords.util.MoneyInput;
 
 import com.example.personalfinancialrecords.R;
 import com.example.personalfinancialrecords.data.AppDatabase;
@@ -124,11 +125,7 @@ public class QuickTemplatesActivity extends BaseActivity {
     // ===== Tambah / ubah =====
 
     private long parse(EditText et) {
-        try {
-            return Long.parseLong(et.getText().toString().trim());
-        } catch (NumberFormatException e) {
-            return 0;
-        }
+        return MoneyInput.value(et);
     }
 
     private void showDialog(@Nullable QuickItem existing) {
@@ -140,6 +137,7 @@ public class QuickTemplatesActivity extends BaseActivity {
         View content = LayoutInflater.from(this).inflate(R.layout.dialog_template, null, false);
         EditText etLabel = content.findViewById(R.id.et_tpl_label);
         EditText etAmount = content.findViewById(R.id.et_tpl_amount);
+        MoneyInput.attach(etAmount);
         ChipGroup group = content.findViewById(R.id.chip_tpl_cat);
 
         for (Category c : cats) {

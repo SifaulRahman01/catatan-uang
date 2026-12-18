@@ -19,6 +19,7 @@ import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import com.example.personalfinancialrecords.util.MoneyInput;
 
 import com.example.personalfinancialrecords.R;
 import com.example.personalfinancialrecords.data.AppDatabase;
@@ -189,7 +190,8 @@ public class HomeFragment extends Fragment {
     private void showAllowanceDialog() {
         EditText et = new EditText(requireContext());
         et.setInputType(InputType.TYPE_CLASS_NUMBER);
-        et.setHint("contoh: 30000");
+        et.setHint("contoh: 30.000");
+        MoneyInput.attach(et);
 
         int pad = (int) (24 * getResources().getDisplayMetrics().density);
         FrameLayout box = new FrameLayout(requireContext());
@@ -201,15 +203,12 @@ public class HomeFragment extends Fragment {
                 .setMessage("Isi nominal yang sebenarnya kamu terima. Isi 0 kalau tidak dapat.")
                 .setView(box)
                 .setPositiveButton("Simpan", (d, w) -> {
-                    long nominal;
-                    try {
-                        nominal = Long.parseLong(et.getText().toString().trim());
-                    } catch (NumberFormatException e) {
+                    if (MoneyInput.isEmpty(et)) {
                         Toast.makeText(requireContext(), "Nominal tidak valid",
                                 Toast.LENGTH_SHORT).show();
                         return;
                     }
-                    final long value = nominal;
+                    final long value = MoneyInput.value(et);
                     AppDatabase.IO.execute(() -> {
                         long today = DayUtil.financialEpochDay(System.currentTimeMillis());
                         if (value <= 0) saveOverride(today, "skip", -1);

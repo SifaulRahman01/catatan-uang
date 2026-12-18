@@ -16,6 +16,7 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import com.example.personalfinancialrecords.util.MoneyInput;
 
 import com.example.personalfinancialrecords.R;
 import com.example.personalfinancialrecords.data.AppDatabase;
@@ -91,6 +92,8 @@ public class SettingsFragment extends Fragment {
         etEnd = view.findViewById(R.id.et_sem_end);
         etKip = view.findViewById(R.id.et_sem_kip);
         etAllowance = view.findViewById(R.id.et_sem_allowance);
+        MoneyInput.attach(etKip);
+        MoneyInput.attach(etAllowance);
         tvInfo = view.findViewById(R.id.tv_sem_info);
         tvBackupStatus = view.findViewById(R.id.tv_backup_status);
 
@@ -188,11 +191,7 @@ public class SettingsFragment extends Fragment {
     }
 
     private long parse(TextInputEditText et) {
-        try {
-            return Long.parseLong(String.valueOf(et.getText()).trim());
-        } catch (NumberFormatException e) {
-            return 0;
-        }
+        return MoneyInput.value(et);
     }
 
     private void save() {

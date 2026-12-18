@@ -11,6 +11,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import com.example.personalfinancialrecords.util.MoneyInput;
 
 import com.example.personalfinancialrecords.R;
 import com.example.personalfinancialrecords.data.AppDatabase;
@@ -130,6 +131,7 @@ public class SavingsActivity extends AppCompatActivity {
         View content = LayoutInflater.from(this).inflate(R.layout.dialog_saving, null, false);
         TextView hint = content.findViewById(R.id.tv_dlg_hint);
         EditText etAmount = content.findViewById(R.id.et_dlg_amount);
+        MoneyInput.attach(etAmount);
         EditText etNote = content.findViewById(R.id.et_dlg_note);
 
         etAmount.setHint(deposit ? "Nominal ditabung (Rp)" : "Nominal diambil (Rp)");
@@ -180,6 +182,7 @@ public class SavingsActivity extends AppCompatActivity {
     private void showGoalDialog() {
         View content = LayoutInflater.from(this).inflate(R.layout.dialog_saving, null, false);
         EditText etTarget = content.findViewById(R.id.et_dlg_amount);
+        MoneyInput.attach(etTarget);
         EditText etName = content.findViewById(R.id.et_dlg_note);
 
         etTarget.setHint("Target (Rp)");
@@ -238,10 +241,6 @@ public class SavingsActivity extends AppCompatActivity {
     }
 
     private long parse(EditText et) {
-        try {
-            return Long.parseLong(et.getText().toString().trim());
-        } catch (NumberFormatException ex) {
-            return 0;
-        }
+        return MoneyInput.value(et);
     }
 }

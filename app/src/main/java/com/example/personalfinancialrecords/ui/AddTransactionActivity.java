@@ -9,6 +9,7 @@ import android.widget.Toast;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.Observer;
 
+import com.example.personalfinancialrecords.util.MoneyInput;
 import com.example.personalfinancialrecords.R;
 import com.example.personalfinancialrecords.data.AppDatabase;
 import com.example.personalfinancialrecords.data.Category;
@@ -71,6 +72,7 @@ public class AddTransactionActivity extends BaseActivity {
 
         // 1. Hubungkan variabel dengan komponen di XML
         etAmount = findViewById(R.id.et_amount);
+        MoneyInput.attach(etAmount);
         etNote = findViewById(R.id.et_note);
         etDatetime = findViewById(R.id.et_datetime);
         chipCategories = findViewById(R.id.chip_categories);
@@ -250,18 +252,11 @@ public class AddTransactionActivity extends BaseActivity {
 
     private void saveTransaction() {
         // Validasi nominal
-        String raw = etAmount.getText().toString().trim();
-        if (raw.isEmpty()) {
+        if (MoneyInput.isEmpty(etAmount)) {
             etAmount.setError("Isi nominal dulu");
             return;
         }
-        long amount;
-        try {
-            amount = Long.parseLong(raw);
-        } catch (NumberFormatException e) {
-            etAmount.setError("Nominal tidak valid");
-            return;
-        }
+        long amount = MoneyInput.value(etAmount);
         if (amount <= 0) {
             etAmount.setError("Nominal harus lebih dari 0");
             return;

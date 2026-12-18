@@ -14,6 +14,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import com.example.personalfinancialrecords.util.MoneyInput;
 
 import com.example.personalfinancialrecords.R;
 import com.example.personalfinancialrecords.data.AppDatabase;
@@ -72,6 +73,7 @@ public class BudgetFragment extends Fragment {
                 .inflate(R.layout.dialog_budget, null, false);
         MaterialButtonToggleGroup toggle = content.findViewById(R.id.toggle_period);
         EditText etLimit = content.findViewById(R.id.et_limit);
+        MoneyInput.attach(etLimit);
 
         // Isi nilai yang sudah ada
         if (status.hasLimit()) {
@@ -104,14 +106,11 @@ public class BudgetFragment extends Fragment {
 
         // Diatur manual supaya dialog tidak tertutup kalau isiannya salah
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
-            String raw = etLimit.getText().toString().trim();
-            long batas;
-            try {
-                batas = Long.parseLong(raw);
-            } catch (NumberFormatException e) {
+            if (MoneyInput.isEmpty(etLimit)) {
                 etLimit.setError("Isi batas dulu");
                 return;
             }
+            long batas = MoneyInput.value(etLimit);
             if (batas <= 0) {
                 etLimit.setError("Batas harus lebih dari 0");
                 return;
